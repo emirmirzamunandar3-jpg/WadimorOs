@@ -1,0 +1,16 @@
+name: Build Wadimor
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kompilasi
+        shell: powershell
+        run: |
+          & "$env:windir\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /out:Wadimor.exe /r:System.Windows.Forms.dll /r:System.Drawing.dll Wadimor.cs Dock.cs
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Wadimor
+          path: Wadimor.exe
